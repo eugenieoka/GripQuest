@@ -5,7 +5,9 @@ Companion docs: [product-spec.md](product-spec.md), [architecture.md](architectu
 
 ## Approach
 
-Vertical slices, riskiest work first. The first goal is to de-risk in-app recording with a burned-in overlay and background upload to R2; everything else builds on that. Estimates are in working days for one developer with an AI assistant; part-time work stretches them roughly ×2.
+Vertical slices, riskiest work first. The first goal is to de-risk in-app recording with a burned-in overlay and background upload to R2; everything else builds on that.
+
+Team: one developer (solo) with an AI assistant. Working mode (full-time / part-time) to be confirmed. Estimates are in working days; part-time work stretches them roughly ×2.
 
 ## Stages
 
@@ -38,4 +40,4 @@ Vertical slices, riskiest work first. The first goal is to de-risk in-app record
 1. Create accounts: Apple Developer (if not yet), Fly.io, Cloudflare + domain, Upstash, Sentry.
 2. Create the monorepo structure and the backend skeleton with deploy to Fly.io.
 3. Create the Xcode project and start the recording spike (stage 1).
-4. Open items: team size and working mode (full-time / part-time) — adjust weekly detail once known.
+4. Open item: working mode (full-time / part-time) — convert estimates into a weekly schedule once known.
