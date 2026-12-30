@@ -1,12 +1,22 @@
 # macOS
 .DS_Store
 
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
 # Xcode
 DerivedData/
 build/
 *.xcuserstate
 xcuserdata/
 *.xcworkspace/xcuserdata/
+*.xcresult
 
 # Swift Package Manager
 .build/

@@ -1,0 +1,16 @@
+.git
+.github
+docs
+ios
+admin
+infra
+README.md
+
+.venv
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+
+backend/tests
