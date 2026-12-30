@@ -8,6 +8,7 @@ Status: product specification stage. No code yet.
 
 - [Product specification (MVP)](docs/product-spec.md) — draft v0.3, subject to change.
 - [Architecture baseline (MVP)](docs/architecture.md) — draft v0.1, subject to change.
+- [Delivery plan — MVP to App Store](docs/delivery-plan.md) — draft v0.1, subject to change.
 
 ## Roadmap
 
