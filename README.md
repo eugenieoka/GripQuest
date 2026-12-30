@@ -6,7 +6,8 @@ Status: product specification stage. No code yet.
 
 ## Docs
 
-- [Product specification (MVP)](docs/product-spec.md) — draft v0.2, subject to change.
+- [Product specification (MVP)](docs/product-spec.md) — draft v0.3, subject to change.
+- [Architecture baseline (MVP)](docs/architecture.md) — draft v0.1, subject to change.
 
 ## Roadmap
 
