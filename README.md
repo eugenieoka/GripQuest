@@ -49,6 +49,8 @@ uv run pytest
 
 Alembic is scaffolded in `backend/migrations/`. There are no models or revisions yet. `alembic.ini` uses a local placeholder URL; `migrations/env.py` overrides it with `DATABASE_URL` when set. No database is required for stage 0.
 
+For local environment variables, copy `backend/.env.example` to `backend/.env` (ignored by Git) and export it into your shell before running tools that read it. The template currently contains only `DATABASE_URL` for Alembic.
+
 ## iOS
 
 Requirements: Xcode 26.2 and an iOS 17+ simulator. XcodeGen is only needed to regenerate the project after changing `ios/project.yml`; the generated `GripQuest.xcodeproj` is committed.
@@ -68,6 +70,8 @@ xcodebuild -project GripQuest.xcodeproj -scheme GripQuest \
 ```
 
 The `GripQuest` target uses SwiftUI, Swift 6, deployment target iOS 17.0, and bundle ID `com.eugenieoka.gripquest`. No Apple Developer team is configured; simulator builds do not require one. Select a team in Xcode later for device builds.
+
+`ios/Configs/Secrets.xcconfig.example` is a template for local Xcode settings. Copy it to `ios/Configs/Secrets.xcconfig` (ignored by Git) and replace the `API_BASE_URL` placeholder when the staging hostname is chosen. Stage 0 does not read this setting, and simulator builds do not need the file.
 
 ## Staging and CI
 
