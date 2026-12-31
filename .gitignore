@@ -26,4 +26,8 @@ xcuserdata/
 .env
 .env.*
 !.env.example
+backend/.env
 ios/Configs/Secrets.xcconfig
+
+# Local spike recordings, metadata, and measurements
+artifacts/

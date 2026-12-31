@@ -12,12 +12,21 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		33D9DF9BB8ED343A3F906015 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		92AE353BE78AEA8DD4A98B01 /* GripQuest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GripQuest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A328D38E8C0BA5226AACE595 /* GripQuestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GripQuestApp.swift; sourceTree = "<group>"; };
 		B53813D777F17300D1359C06 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		860EC15D2980277872E1596A /* Configs */ = {
+			isa = PBXGroup;
+			children = (
+				33D9DF9BB8ED343A3F906015 /* Base.xcconfig */,
+			);
+			path = Configs;
+			sourceTree = "<group>";
+		};
 		97BD55A82FC19B2FFCA45AC6 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -29,6 +38,7 @@
 		B7F45E1C10C94E371135EEA8 = {
 			isa = PBXGroup;
 			children = (
+				860EC15D2980277872E1596A /* Configs */,
 				C0D493A19C33437C4582B415 /* GripQuest */,
 				97BD55A82FC19B2FFCA45AC6 /* Products */,
 			);
@@ -167,6 +177,7 @@
 		};
 		5E997739E8F7FDAF9521B41B /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 33D9DF9BB8ED343A3F906015 /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -174,6 +185,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = GripQuest;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Records exercise videos with a verification overlay.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Records audio together with exercise videos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -190,6 +203,7 @@
 		};
 		82249412FAE163B08D559D1D /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 33D9DF9BB8ED343A3F906015 /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -197,6 +211,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = GripQuest;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Records exercise videos with a verification overlay.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Records audio together with exercise videos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;

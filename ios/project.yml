@@ -14,6 +14,9 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: GripQuest
+    configFiles:
+      Debug: Configs/Base.xcconfig
+      Release: Configs/Base.xcconfig
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.eugenieoka.gripquest
@@ -21,6 +24,8 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         GENERATE_INFOPLIST_FILE: "YES"
         INFOPLIST_KEY_CFBundleDisplayName: GripQuest
+        INFOPLIST_KEY_NSCameraUsageDescription: Records exercise videos with a verification overlay.
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Records audio together with exercise videos.
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
         TARGETED_DEVICE_FAMILY: "1"

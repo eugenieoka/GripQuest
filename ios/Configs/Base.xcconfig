@@ -1,0 +1,3 @@
+// Local, ignored overrides (team ID, API base URL). Optional so that
+// simulator builds work on a fresh checkout without Secrets.xcconfig.
+#include? "Secrets.xcconfig"
