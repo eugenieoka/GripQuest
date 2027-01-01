@@ -50,60 +50,20 @@ struct ContentView: View {
 
 private struct CaptureControlsCard: View {
     let viewModel: SpikeViewModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         SectionCard(title: "Capture") {
-            HStack(alignment: .top, spacing: 14) {
-                preview
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Code")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text(viewModel.currentCode)
-                        .font(.system(size: 36, weight: .bold, design: .monospaced))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                    Button("New Code") {
-                        viewModel.generateNewCode()
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                    .disabled(!viewModel.canChangeCode)
-
-                    Divider()
-
-                    Text("Timer")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    RecordingTimerText(state: viewModel.recorderState)
-                        .font(.system(size: 24, weight: .semibold, design: .monospaced))
-                        .monospacedDigit()
-                    Text("Max 05:00")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-
-                    if viewModel.canStopRecording {
-                        Button(role: .destructive) {
-                            viewModel.stopRecording()
-                        } label: {
-                            Label("Stop", systemImage: "stop.fill")
-                        }
-                        .buttonStyle(.borderedProminent)
-                    } else {
-                        Button {
-                            Task { await viewModel.startRecording() }
-                        } label: {
-                            Label("Start", systemImage: "record.circle")
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .disabled(!viewModel.canStartRecording)
-                    }
-
-                    Text(viewModel.recorderStatusText)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 16) {
+                    preview
+                    controls
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                HStack(alignment: .top, spacing: 14) {
+                    preview
+                    controls
+                }
             }
 
             if let message = viewModel.previewMessage {
@@ -119,6 +79,58 @@ private struct CaptureControlsCard: View {
                 }
             }
         }
+    }
+
+    private var controls: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Code")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text(viewModel.currentCode)
+                .font(.system(size: 36, weight: .bold, design: .monospaced))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Button("New Code") {
+                viewModel.generateNewCode()
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .disabled(!viewModel.canChangeCode)
+
+            Divider()
+
+            Text("Timer")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            RecordingTimerText(state: viewModel.recorderState)
+                .font(.system(size: 24, weight: .semibold, design: .monospaced))
+                .monospacedDigit()
+            Text("Max 05:00")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+
+            if viewModel.canStopRecording {
+                Button(role: .destructive) {
+                    viewModel.stopRecording()
+                } label: {
+                    Label("Stop", systemImage: "stop.fill")
+                }
+                .buttonStyle(.borderedProminent)
+            } else {
+                Button {
+                    Task { await viewModel.startRecording() }
+                } label: {
+                    Label("Start", systemImage: "record.circle")
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(!viewModel.canStartRecording)
+            }
+
+            Text(viewModel.recorderStatusText)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
@@ -196,6 +208,7 @@ private struct RecordedFileCard: View {
 
 private struct UploadCard: View {
     @Bindable var viewModel: SpikeViewModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         SectionCard(title: "Upload to R2") {
@@ -213,17 +226,17 @@ private struct UploadCard: View {
                     Text(viewModel.selectedRecordingJob == nil ? "Object key for presign script" : "Object key for retries")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    HStack(alignment: .top, spacing: 8) {
-                        Text(key)
-                            .font(.system(size: 12, design: .monospaced))
-                            .textSelection(.enabled)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 4)
-                        Button("Copy") {
-                            UIPasteboard.general.string = key
+                    if dynamicTypeSize.isAccessibilitySize {
+                        VStack(alignment: .leading, spacing: 8) {
+                            keyText(key)
+                            copyKeyButton(key)
                         }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
+                    } else {
+                        HStack(alignment: .top, spacing: 8) {
+                            keyText(key)
+                            Spacer(minLength: 4)
+                            copyKeyButton(key)
+                        }
                     }
                 }
             } else {
@@ -285,6 +298,21 @@ private struct UploadCard: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    private func keyText(_ key: String) -> some View {
+        Text(key)
+            .font(.system(size: 12, design: .monospaced))
+            .textSelection(.enabled)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func copyKeyButton(_ key: String) -> some View {
+        Button("Copy") {
+            UIPasteboard.general.string = key
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.small)
     }
 }
 
@@ -429,16 +457,31 @@ private struct SectionCard<Content: View>: View {
 private struct InfoRow: View {
     let label: String
     let value: String
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text(label)
-                .foregroundStyle(.secondary)
-            Spacer(minLength: 4)
-            Text(value)
-                .multilineTextAlignment(.trailing)
-                .textSelection(.enabled)
-                .fixedSize(horizontal: false, vertical: true)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(label)
+                        .foregroundStyle(.secondary)
+                    Text(value)
+                        .multilineTextAlignment(.leading)
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(label)
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 4)
+                    Text(value)
+                        .multilineTextAlignment(.trailing)
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
         }
         .font(.caption)
     }
