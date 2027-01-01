@@ -2,13 +2,14 @@
 
 RPG app for grip and gripper training: real exercises with video proof, XP and character progression, and verified leaderboards.
 
-Status: Stage 0 — project skeleton. Product features are not implemented yet.
+Status: Stage 1 — recording spike in progress. The recording overlay, metadata, and background R2 upload are implemented; real-device evidence is pending. Product features are not implemented yet.
 
 ## Docs
 
 - [Product specification (MVP)](docs/product-spec.md) — draft v0.3, subject to change.
 - [Architecture baseline (MVP)](docs/architecture.md) — draft v0.1, subject to change.
 - [Delivery plan — MVP to App Store](docs/delivery-plan.md) — draft v0.1, subject to change.
+- [Recording spike — protocol and evidence](docs/spike-recording.md) — draft v0.1, subject to change.
 
 ## Repository layout
 
@@ -49,7 +50,17 @@ uv run pytest
 
 Alembic is scaffolded in `backend/migrations/`. There are no models or revisions yet. `alembic.ini` uses a local placeholder URL; `migrations/env.py` overrides it with `DATABASE_URL` when set. No database is required for stage 0.
 
-For local environment variables, copy `backend/.env.example` to `backend/.env` (ignored by Git) and export it into your shell before running tools that read it. The template currently contains only `DATABASE_URL` for Alembic.
+For local environment variables, copy `backend/.env.example` to `backend/.env` (ignored by Git) and export it into your shell before running tools that read `DATABASE_URL` (Alembic). The same file holds the R2 credentials used by the local spike scripts.
+
+Stage 1 spike helpers (need R2 credentials in `backend/.env`; see [docs/spike-recording.md](docs/spike-recording.md)):
+
+```bash
+cd backend
+uv run --with boto3 python scripts/presign_put.py --key 'quarantine/<file>.mp4'
+uv run --with boto3 python scripts/verify_r2_object.py --key 'quarantine/<file>.mp4' --file <local-file>
+```
+
+`presign_put.py` prints a temporary presigned PUT URL (valid 15 minutes) to stdout — never commit, log, or share it. `verify_r2_object.py` compares an uploaded object with a local file by size and SHA-256. OCR check: `infra/scripts/ocr_check.sh <video>` (requires ffmpeg, ffprobe, tesseract).
 
 ## iOS
 
@@ -69,9 +80,21 @@ xcodebuild -project GripQuest.xcodeproj -scheme GripQuest \
   -configuration Debug -destination 'generic/platform=iOS Simulator' build
 ```
 
-The `GripQuest` target uses SwiftUI, Swift 6, deployment target iOS 17.0, and bundle ID `com.eugenieoka.gripquest`. No Apple Developer team is configured; simulator builds do not require one. Select a team in Xcode later for device builds.
+The `GripQuest` target uses SwiftUI, Swift 6, deployment target iOS 17.0, and bundle ID `com.eugenieoka.gripquest`. Simulator builds do not require an Apple Developer team. Select a team in Xcode for device builds.
 
-`ios/Configs/Secrets.xcconfig.example` is a template for local Xcode settings. Copy it to `ios/Configs/Secrets.xcconfig` (ignored by Git) and replace the `API_BASE_URL` placeholder when the staging hostname is chosen. Stage 0 does not read this setting, and simulator builds do not need the file.
+Unit tests and static analysis:
+
+```bash
+cd ios
+xcodebuild test -project GripQuest.xcodeproj -scheme GripQuest \
+  -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 16e'
+xcodebuild analyze -project GripQuest.xcodeproj -scheme GripQuest \
+  -configuration Debug -destination 'generic/platform=iOS Simulator'
+```
+
+The app currently opens the Stage 1 `Recording Spike` screen: 720p/30fps H.264 + AAC recording with the code and timer burned into the frames, a sidecar JSON metadata file, and a background R2 upload form with persisted jobs and bounded retries. The simulator can exercise layout, upload validation, and unit tests, but not real camera recording or background URLSession delivery. See [docs/spike-recording.md](docs/spike-recording.md) for the device protocol, evidence tables, and failure-scenario checklist.
+
+`ios/Configs/Secrets.xcconfig.example` is a template for local Xcode settings. Copy it to `ios/Configs/Secrets.xcconfig` (ignored by Git) and set `DEVELOPMENT_TEAM` for device builds. `API_BASE_URL` is not read by the recording spike; simulator builds do not need this file.
 
 ## Staging and CI
 
@@ -87,4 +110,4 @@ Deployment, configuration, and secret handling are described in [infra/README.md
 
 ## Scope
 
-Stage 0 covers the monorepo skeleton, backend and iOS skeletons, and staging deployment. Video recording, authentication, data models, R2/Redis/Sentry integration, product screens, admin console, retention, and AI are later stages; see the [delivery plan](docs/delivery-plan.md).
+Stage 0 covered the monorepo skeleton, backend and iOS skeletons, and staging deployment. Stage 1 is the recording spike: fixed-parameter recording with burned-in overlay, metadata/thermal measurements, OCR check, and background presigned upload to R2. Authentication, data models, backend R2/Redis/Sentry integration, product screens, admin console, retention, and AI are later stages; see the [delivery plan](docs/delivery-plan.md).
