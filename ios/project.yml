@@ -30,13 +30,30 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
+  GripQuestTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: GripQuestTests
+    dependencies:
+      - target: GripQuest
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eugenieoka.gripquest.tests
+        GENERATE_INFOPLIST_FILE: "YES"
 schemes:
   GripQuest:
     build:
       targets:
         GripQuest: all
+        GripQuestTests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - GripQuestTests
     profile:
       config: Release
     analyze:

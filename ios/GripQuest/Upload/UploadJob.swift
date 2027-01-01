@@ -37,7 +37,7 @@ struct UploadSnapshot: Sendable {
     }
 }
 
-enum UploadError: LocalizedError, Sendable {
+enum UploadError: LocalizedError, Sendable, Equatable {
     case invalidPresignedURL
     case keyOutsideQuarantine
     case fileMissing

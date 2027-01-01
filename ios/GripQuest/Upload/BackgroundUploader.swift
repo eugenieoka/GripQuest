@@ -48,12 +48,6 @@ private struct UploadTransportFailure: Sendable {
     }
 }
 
-private struct PresignedTarget: Sendable {
-    let url: URL
-    let urlString: String
-    let key: String
-}
-
 private struct ActiveUploadTasks: Sendable {
     let tokens: Set<UploadTaskToken>
     let keys: Set<String>
@@ -64,22 +58,6 @@ private struct ActiveUploadTasks: Sendable {
 final class BackgroundUploader: NSObject, @unchecked Sendable {
     static let shared = BackgroundUploader()
     static let sessionIdentifier = "com.eugenieoka.gripquest.upload"
-
-    private static let bucketName = "gripquest-quarantine"
-    private static let automaticRetryDelays: [TimeInterval] = [2, 5, 15, 45]
-    private static let retryableURLErrorCodes: Set<Int> = [
-        URLError.timedOut.rawValue,
-        URLError.cannotFindHost.rawValue,
-        URLError.cannotConnectToHost.rawValue,
-        URLError.networkConnectionLost.rawValue,
-        URLError.dnsLookupFailed.rawValue,
-        URLError.notConnectedToInternet.rawValue,
-        URLError.internationalRoamingOff.rawValue,
-        URLError.callIsActive.rawValue,
-        URLError.dataNotAllowed.rawValue,
-        URLError.secureConnectionFailed.rawValue,
-        URLError.resourceUnavailable.rawValue,
-    ]
 
     private let stateQueue = DispatchQueue(label: "com.eugenieoka.gripquest.upload.state")
     private let delegateQueue: OperationQueue
@@ -176,7 +154,7 @@ final class BackgroundUploader: NSObject, @unchecked Sendable {
         expectedSha256: String,
         expectedFileSize: Int64
     ) async throws -> UploadJob {
-        let target = try Self.parseQuarantineTarget(from: presignedURLString)
+        let target = try UploadTargetValidator.parsePresignedURL(presignedURLString)
         let normalizedFileURL = fileURL.standardizedFileURL
         return try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<UploadJob, any Error>) in
             stateQueue.async { [weak self] in
@@ -199,58 +177,11 @@ final class BackgroundUploader: NSObject, @unchecked Sendable {
         }
     }
 
-    // MARK: - Validation
-
-    private static func parseQuarantineTarget(from presignedURLString: String) throws -> PresignedTarget {
-        let trimmed = presignedURLString.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let components = URLComponents(string: trimmed),
-              components.scheme?.lowercased() == "https",
-              let host = components.host?.lowercased(),
-              host.hasSuffix(".r2.cloudflarestorage.com"),
-              let queryItems = components.queryItems,
-              queryItems.contains(where: { $0.name == "X-Amz-Signature" }),
-              components.path.hasPrefix("/\(bucketName)/")
-        else {
-            throw UploadError.invalidPresignedURL
-        }
-
-        let key = String(components.path.dropFirst("/\(bucketName)/".count))
-        guard key.hasPrefix("quarantine/") else {
-            throw UploadError.keyOutsideQuarantine
-        }
-        guard key.range(of: #"^quarantine/[A-Za-z0-9][A-Za-z0-9._/-]*$"#, options: .regularExpression) != nil else {
-            throw UploadError.keyOutsideQuarantine
-        }
-        let segments = key.split(separator: "/", omittingEmptySubsequences: false)
-        guard segments.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." }) else {
-            throw UploadError.keyOutsideQuarantine
-        }
-        guard let url = URL(string: trimmed) else {
-            throw UploadError.invalidPresignedURL
-        }
-        return PresignedTarget(url: url, urlString: trimmed, key: key)
-    }
-
-    /// Fallback identity for delegate callbacks after relaunch in case taskDescription
-    /// is unavailable. The query string (signature) is intentionally ignored.
-    private static func objectKey(from url: URL?) -> String? {
-        guard let url,
-              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              let host = components.host?.lowercased(),
-              host.hasSuffix(".r2.cloudflarestorage.com"),
-              components.path.hasPrefix("/\(bucketName)/")
-        else {
-            return nil
-        }
-        let key = String(components.path.dropFirst("/\(bucketName)/".count))
-        return key.hasPrefix("quarantine/") ? key : nil
-    }
-
     // MARK: - State queue
 
     private func startOrRetryLocked(
         fileURL: URL,
-        target: PresignedTarget,
+        target: UploadTarget,
         expectedSha256: String,
         expectedFileSize: Int64
     ) throws -> UploadJob {
@@ -411,7 +342,7 @@ final class BackgroundUploader: NSObject, @unchecked Sendable {
                     + "task=\(taskIdentifier) code=\(failure.urlErrorCode.map(String.init) ?? "none") "
                     + "message=\(failure.message)"
             )
-            if let code = failure.urlErrorCode, Self.retryableURLErrorCodes.contains(code) {
+            if UploadRetryPolicy.isRetryable(urlErrorCode: failure.urlErrorCode) {
                 scheduleAutomaticRetryLocked(index: index, reason: failure.message)
             } else if failure.urlErrorCode == URLError.cancelled.rawValue {
                 failLocked(index: index, message: "Upload cancelled.", httpStatus: nil)
@@ -427,7 +358,7 @@ final class BackgroundUploader: NSObject, @unchecked Sendable {
         }
         if (200..<300).contains(httpStatus) {
             markCompletedLocked(index: index, httpStatus: httpStatus)
-        } else if (500..<600).contains(httpStatus) {
+        } else if UploadRetryPolicy.isRetryable(httpStatus: httpStatus) {
             let reason = "HTTP \(httpStatus) from R2"
             UploadEventLog.shared.log(
                 "upload.http_error job=\(resolvedToken.jobID.uuidString) key=\(key) attempt=\(jobs[index].attempts) "
@@ -491,7 +422,7 @@ final class BackgroundUploader: NSObject, @unchecked Sendable {
 
     private func scheduleAutomaticRetryLocked(index: Int, reason: String) {
         let nextRetryNumber = jobs[index].retryCount + 1
-        guard nextRetryNumber <= Self.automaticRetryDelays.count else {
+        guard let delay = UploadRetryPolicy.delay(forRetryNumber: nextRetryNumber) else {
             failLocked(
                 index: index,
                 message: "\(reason). Automatic retries exhausted; generate a new presigned URL for the same key and retry.",
@@ -499,7 +430,6 @@ final class BackgroundUploader: NSObject, @unchecked Sendable {
             )
             return
         }
-        let delay = Self.automaticRetryDelays[nextRetryNumber - 1]
         let jobID = jobs[index].id
         let key = jobs[index].key
         let expectedAttempt = jobs[index].attempts
@@ -514,7 +444,7 @@ final class BackgroundUploader: NSObject, @unchecked Sendable {
         emitSnapshotLocked()
         UploadEventLog.shared.log(
             "upload.retry_scheduled job=\(jobID.uuidString) key=\(key) retry=\(nextRetryNumber)/"
-                + "\(Self.automaticRetryDelays.count) delay_s=\(delay) reason=\(reason)"
+                + "\(UploadRetryPolicy.maxAutomaticRetries) delay_s=\(delay) reason=\(reason)"
         )
         stateQueue.asyncAfter(deadline: .now() + delay) { [weak self] in
             self?.performScheduledRetryLocked(jobID: jobID, expectedAttempt: expectedAttempt)
@@ -583,7 +513,7 @@ final class BackgroundUploader: NSObject, @unchecked Sendable {
         session.getAllTasks { [weak self] tasks in
             let active = ActiveUploadTasks(
                 tokens: Set(tasks.compactMap { UploadTaskToken(description: $0.taskDescription) }),
-                keys: Set(tasks.compactMap { Self.objectKey(from: $0.originalRequest?.url) })
+                keys: Set(tasks.compactMap { UploadTargetValidator.objectKey(from: $0.originalRequest?.url) })
             )
             guard let self else { return }
             self.stateQueue.async {
@@ -728,7 +658,7 @@ extension BackgroundUploader: URLSessionDelegate, URLSessionTaskDelegate {
         totalBytesExpectedToSend: Int64
     ) {
         let token = UploadTaskToken(description: task.taskDescription)
-        let fallbackKey = Self.objectKey(from: task.originalRequest?.url)
+        let fallbackKey = UploadTargetValidator.objectKey(from: task.originalRequest?.url)
         stateQueue.async { [weak self] in
             self?.updateProgressLocked(
                 token: token,
@@ -745,7 +675,7 @@ extension BackgroundUploader: URLSessionDelegate, URLSessionTaskDelegate {
         didCompleteWithError error: Error?
     ) {
         let token = UploadTaskToken(description: task.taskDescription)
-        let fallbackKey = Self.objectKey(from: task.originalRequest?.url)
+        let fallbackKey = UploadTargetValidator.objectKey(from: task.originalRequest?.url)
         let httpStatus = (task.response as? HTTPURLResponse)?.statusCode
         let failure = error.map(UploadTransportFailure.init)
         let taskIdentifier = task.taskIdentifier

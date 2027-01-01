@@ -7,32 +7,57 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0450B0CB741E8457E62B6EA0 /* UploadTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43C56831FD96600FCBFFB36 /* UploadTarget.swift */; };
 		0FF3249CC5EEA94FDBDBBEB6 /* UploadJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E5ACBDC91A0E9F23838F09 /* UploadJob.swift */; };
+		2C95694E7620D7D735C2D1C2 /* RecordingMetadataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C4CCE10BEF13E20A6D7075 /* RecordingMetadataTests.swift */; };
+		3593AD1111FC7FAED682C4FB /* RecordingConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17D6A7B6E673E71B8DE340C /* RecordingConfigTests.swift */; };
+		3D6BB7469E228ECD7DE3F2AD /* UploadRetryPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5533C1CD04B8B2ECCFFAD856 /* UploadRetryPolicyTests.swift */; };
 		40FD657004A717F8F51C8314 /* OverlayRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F83E5DF94E51FD00C194F1E1 /* OverlayRenderer.swift */; };
 		4DBFBFECE5F31EC4A6FD56EA /* RecordingMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDBF68BC14C284503FA6F4AF /* RecordingMetadata.swift */; };
 		5722EDFBA7B1EE0871E8B1D2 /* RecordingConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A21EC00951B07E3E7F4DEA /* RecordingConfig.swift */; };
+		6DC2897BF53D9CDC5DA8A5D8 /* UploadRetryPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBB4ACCE76DECB9BBA5053A8 /* UploadRetryPolicy.swift */; };
 		855E54CFE6209FC7C0E439A3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B53813D777F17300D1359C06 /* ContentView.swift */; };
 		884B86C70C66E80703CF0CCD /* BackgroundUploader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14009BCBBAEBFE878C849E4 /* BackgroundUploader.swift */; };
 		90EE027F39625D972EDEF908 /* SpikeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A09C83BA2B54D1899B2140 /* SpikeViewModel.swift */; };
 		A730F90A63F7C2E618675B2B /* GripQuestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A328D38E8C0BA5226AACE595 /* GripQuestApp.swift */; };
 		A98D57FD79A0BBA29B280892 /* VideoRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D8237D87882324BB6134EE /* VideoRecorder.swift */; };
+		D17AC0D1FE5B8934F575718A /* UploadJobTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA45164707A1257AAAE7EF9C /* UploadJobTests.swift */; };
 		E0A5EC3FC68A6D2C67371A6E /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00A6D932C36BD5C8621D3263 /* CameraPreview.swift */; };
 		E6E87EB5B364C231C6F086B9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EE84B61F80D9CF79066029 /* AppDelegate.swift */; };
 		FE64C543DCF880E2B5FD3614 /* UploadEventLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC234A0BFAA3821CD66076B /* UploadEventLog.swift */; };
+		FFE0033599CBC43BD508371A /* UploadTargetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E7CD2E2A38B27EAA6AD1B0C /* UploadTargetTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		771F2C7E0AA22124E430D278 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AC1EC37206E15DF0D06C2EC1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2C71B8065AB856258BE800ED;
+			remoteInfo = GripQuest;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		00A6D932C36BD5C8621D3263 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
 		29D8237D87882324BB6134EE /* VideoRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRecorder.swift; sourceTree = "<group>"; };
 		33D9DF9BB8ED343A3F906015 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		5533C1CD04B8B2ECCFFAD856 /* UploadRetryPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadRetryPolicyTests.swift; sourceTree = "<group>"; };
+		5E7CD2E2A38B27EAA6AD1B0C /* UploadTargetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadTargetTests.swift; sourceTree = "<group>"; };
 		73A09C83BA2B54D1899B2140 /* SpikeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeViewModel.swift; sourceTree = "<group>"; };
+		823EFEA4EA9DBB3DB309177C /* GripQuestTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GripQuestTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		92AE353BE78AEA8DD4A98B01 /* GripQuest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GripQuest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A14009BCBBAEBFE878C849E4 /* BackgroundUploader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundUploader.swift; sourceTree = "<group>"; };
 		A328D38E8C0BA5226AACE595 /* GripQuestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GripQuestApp.swift; sourceTree = "<group>"; };
+		A43C56831FD96600FCBFFB36 /* UploadTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadTarget.swift; sourceTree = "<group>"; };
 		B53813D777F17300D1359C06 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		C5E5ACBDC91A0E9F23838F09 /* UploadJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadJob.swift; sourceTree = "<group>"; };
+		CBB4ACCE76DECB9BBA5053A8 /* UploadRetryPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadRetryPolicy.swift; sourceTree = "<group>"; };
+		DA45164707A1257AAAE7EF9C /* UploadJobTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadJobTests.swift; sourceTree = "<group>"; };
 		DDBF68BC14C284503FA6F4AF /* RecordingMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMetadata.swift; sourceTree = "<group>"; };
+		F17D6A7B6E673E71B8DE340C /* RecordingConfigTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingConfigTests.swift; sourceTree = "<group>"; };
 		F6A21EC00951B07E3E7F4DEA /* RecordingConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingConfig.swift; sourceTree = "<group>"; };
+		F7C4CCE10BEF13E20A6D7075 /* RecordingMetadataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMetadataTests.swift; sourceTree = "<group>"; };
 		F7EE84B61F80D9CF79066029 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		F83E5DF94E51FD00C194F1E1 /* OverlayRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayRenderer.swift; sourceTree = "<group>"; };
 		FDC234A0BFAA3821CD66076B /* UploadEventLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadEventLog.swift; sourceTree = "<group>"; };
@@ -48,6 +73,18 @@
 				29D8237D87882324BB6134EE /* VideoRecorder.swift */,
 			);
 			path = Recording;
+			sourceTree = "<group>";
+		};
+		3148074E3644F0C4E149ABF3 /* GripQuestTests */ = {
+			isa = PBXGroup;
+			children = (
+				F17D6A7B6E673E71B8DE340C /* RecordingConfigTests.swift */,
+				F7C4CCE10BEF13E20A6D7075 /* RecordingMetadataTests.swift */,
+				DA45164707A1257AAAE7EF9C /* UploadJobTests.swift */,
+				5533C1CD04B8B2ECCFFAD856 /* UploadRetryPolicyTests.swift */,
+				5E7CD2E2A38B27EAA6AD1B0C /* UploadTargetTests.swift */,
+			);
+			path = GripQuestTests;
 			sourceTree = "<group>";
 		};
 		664A5E4352B683284394081F /* Spike */ = {
@@ -71,6 +108,7 @@
 			isa = PBXGroup;
 			children = (
 				92AE353BE78AEA8DD4A98B01 /* GripQuest.app */,
+				823EFEA4EA9DBB3DB309177C /* GripQuestTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -80,6 +118,7 @@
 			children = (
 				860EC15D2980277872E1596A /* Configs */,
 				C0D493A19C33437C4582B415 /* GripQuest */,
+				3148074E3644F0C4E149ABF3 /* GripQuestTests */,
 				97BD55A82FC19B2FFCA45AC6 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -103,6 +142,8 @@
 				A14009BCBBAEBFE878C849E4 /* BackgroundUploader.swift */,
 				FDC234A0BFAA3821CD66076B /* UploadEventLog.swift */,
 				C5E5ACBDC91A0E9F23838F09 /* UploadJob.swift */,
+				CBB4ACCE76DECB9BBA5053A8 /* UploadRetryPolicy.swift */,
+				A43C56831FD96600FCBFFB36 /* UploadTarget.swift */,
 			);
 			path = Upload;
 			sourceTree = "<group>";
@@ -126,6 +167,24 @@
 			productName = GripQuest;
 			productReference = 92AE353BE78AEA8DD4A98B01 /* GripQuest.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8ED8A8A63E2214E04B29711E /* GripQuestTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5CACAABE7EF025A6DD9AD8EF /* Build configuration list for PBXNativeTarget "GripQuestTests" */;
+			buildPhases = (
+				3B908F17AAB57E60E92112E3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D57E73F006BD78F2975A0E86 /* PBXTargetDependency */,
+			);
+			name = GripQuestTests;
+			packageProductDependencies = (
+			);
+			productName = GripQuestTests;
+			productReference = 823EFEA4EA9DBB3DB309177C /* GripQuestTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -156,11 +215,24 @@
 			projectRoot = "";
 			targets = (
 				2C71B8065AB856258BE800ED /* GripQuest */,
+				8ED8A8A63E2214E04B29711E /* GripQuestTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
+		3B908F17AAB57E60E92112E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3593AD1111FC7FAED682C4FB /* RecordingConfigTests.swift in Sources */,
+				2C95694E7620D7D735C2D1C2 /* RecordingMetadataTests.swift in Sources */,
+				D17AC0D1FE5B8934F575718A /* UploadJobTests.swift in Sources */,
+				3D6BB7469E228ECD7DE3F2AD /* UploadRetryPolicyTests.swift in Sources */,
+				FFE0033599CBC43BD508371A /* UploadTargetTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C3C32E8A74BA1594578C6D84 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -176,13 +248,41 @@
 				90EE027F39625D972EDEF908 /* SpikeViewModel.swift in Sources */,
 				FE64C543DCF880E2B5FD3614 /* UploadEventLog.swift in Sources */,
 				0FF3249CC5EEA94FDBDBBEB6 /* UploadJob.swift in Sources */,
+				6DC2897BF53D9CDC5DA8A5D8 /* UploadRetryPolicy.swift in Sources */,
+				0450B0CB741E8457E62B6EA0 /* UploadTarget.swift in Sources */,
 				A98D57FD79A0BBA29B280892 /* VideoRecorder.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		D57E73F006BD78F2975A0E86 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2C71B8065AB856258BE800ED /* GripQuest */;
+			targetProxy = 771F2C7E0AA22124E430D278 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		0CB1CE347D6DCE4F85A59F9A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.eugenieoka.gripquest.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GripQuest.app/GripQuest";
+			};
+			name = Debug;
+		};
 		3685CC6CFFAB1D63F5346943 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -291,6 +391,24 @@
 			};
 			name = Release;
 		};
+		8352094CB14794729C9585A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.eugenieoka.gripquest.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GripQuest.app/GripQuest";
+			};
+			name = Release;
+		};
 		DD640E956E8406B60222225A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -362,6 +480,15 @@
 			buildConfigurations = (
 				5E997739E8F7FDAF9521B41B /* Debug */,
 				82249412FAE163B08D559D1D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5CACAABE7EF025A6DD9AD8EF /* Build configuration list for PBXNativeTarget "GripQuestTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0CB1CE347D6DCE4F85A59F9A /* Debug */,
+				8352094CB14794729C9585A1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
