@@ -7,23 +7,35 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0FF3249CC5EEA94FDBDBBEB6 /* UploadJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E5ACBDC91A0E9F23838F09 /* UploadJob.swift */; };
 		40FD657004A717F8F51C8314 /* OverlayRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F83E5DF94E51FD00C194F1E1 /* OverlayRenderer.swift */; };
 		4DBFBFECE5F31EC4A6FD56EA /* RecordingMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDBF68BC14C284503FA6F4AF /* RecordingMetadata.swift */; };
 		5722EDFBA7B1EE0871E8B1D2 /* RecordingConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A21EC00951B07E3E7F4DEA /* RecordingConfig.swift */; };
 		855E54CFE6209FC7C0E439A3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B53813D777F17300D1359C06 /* ContentView.swift */; };
+		884B86C70C66E80703CF0CCD /* BackgroundUploader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14009BCBBAEBFE878C849E4 /* BackgroundUploader.swift */; };
+		90EE027F39625D972EDEF908 /* SpikeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A09C83BA2B54D1899B2140 /* SpikeViewModel.swift */; };
 		A730F90A63F7C2E618675B2B /* GripQuestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A328D38E8C0BA5226AACE595 /* GripQuestApp.swift */; };
 		A98D57FD79A0BBA29B280892 /* VideoRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D8237D87882324BB6134EE /* VideoRecorder.swift */; };
+		E0A5EC3FC68A6D2C67371A6E /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00A6D932C36BD5C8621D3263 /* CameraPreview.swift */; };
+		E6E87EB5B364C231C6F086B9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EE84B61F80D9CF79066029 /* AppDelegate.swift */; };
+		FE64C543DCF880E2B5FD3614 /* UploadEventLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC234A0BFAA3821CD66076B /* UploadEventLog.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		00A6D932C36BD5C8621D3263 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
 		29D8237D87882324BB6134EE /* VideoRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRecorder.swift; sourceTree = "<group>"; };
 		33D9DF9BB8ED343A3F906015 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		73A09C83BA2B54D1899B2140 /* SpikeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeViewModel.swift; sourceTree = "<group>"; };
 		92AE353BE78AEA8DD4A98B01 /* GripQuest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GripQuest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A14009BCBBAEBFE878C849E4 /* BackgroundUploader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundUploader.swift; sourceTree = "<group>"; };
 		A328D38E8C0BA5226AACE595 /* GripQuestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GripQuestApp.swift; sourceTree = "<group>"; };
 		B53813D777F17300D1359C06 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C5E5ACBDC91A0E9F23838F09 /* UploadJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadJob.swift; sourceTree = "<group>"; };
 		DDBF68BC14C284503FA6F4AF /* RecordingMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMetadata.swift; sourceTree = "<group>"; };
 		F6A21EC00951B07E3E7F4DEA /* RecordingConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingConfig.swift; sourceTree = "<group>"; };
+		F7EE84B61F80D9CF79066029 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		F83E5DF94E51FD00C194F1E1 /* OverlayRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayRenderer.swift; sourceTree = "<group>"; };
+		FDC234A0BFAA3821CD66076B /* UploadEventLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadEventLog.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -36,6 +48,15 @@
 				29D8237D87882324BB6134EE /* VideoRecorder.swift */,
 			);
 			path = Recording;
+			sourceTree = "<group>";
+		};
+		664A5E4352B683284394081F /* Spike */ = {
+			isa = PBXGroup;
+			children = (
+				00A6D932C36BD5C8621D3263 /* CameraPreview.swift */,
+				73A09C83BA2B54D1899B2140 /* SpikeViewModel.swift */,
+			);
+			path = Spike;
 			sourceTree = "<group>";
 		};
 		860EC15D2980277872E1596A /* Configs */ = {
@@ -66,11 +87,24 @@
 		C0D493A19C33437C4582B415 /* GripQuest */ = {
 			isa = PBXGroup;
 			children = (
+				F7EE84B61F80D9CF79066029 /* AppDelegate.swift */,
 				B53813D777F17300D1359C06 /* ContentView.swift */,
 				A328D38E8C0BA5226AACE595 /* GripQuestApp.swift */,
 				2529DE2723494BA958A497E2 /* Recording */,
+				664A5E4352B683284394081F /* Spike */,
+				F635F20915EA52E54B7B3165 /* Upload */,
 			);
 			path = GripQuest;
+			sourceTree = "<group>";
+		};
+		F635F20915EA52E54B7B3165 /* Upload */ = {
+			isa = PBXGroup;
+			children = (
+				A14009BCBBAEBFE878C849E4 /* BackgroundUploader.swift */,
+				FDC234A0BFAA3821CD66076B /* UploadEventLog.swift */,
+				C5E5ACBDC91A0E9F23838F09 /* UploadJob.swift */,
+			);
+			path = Upload;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -131,11 +165,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E6E87EB5B364C231C6F086B9 /* AppDelegate.swift in Sources */,
+				884B86C70C66E80703CF0CCD /* BackgroundUploader.swift in Sources */,
+				E0A5EC3FC68A6D2C67371A6E /* CameraPreview.swift in Sources */,
 				855E54CFE6209FC7C0E439A3 /* ContentView.swift in Sources */,
 				A730F90A63F7C2E618675B2B /* GripQuestApp.swift in Sources */,
 				40FD657004A717F8F51C8314 /* OverlayRenderer.swift in Sources */,
 				5722EDFBA7B1EE0871E8B1D2 /* RecordingConfig.swift in Sources */,
 				4DBFBFECE5F31EC4A6FD56EA /* RecordingMetadata.swift in Sources */,
+				90EE027F39625D972EDEF908 /* SpikeViewModel.swift in Sources */,
+				FE64C543DCF880E2B5FD3614 /* UploadEventLog.swift in Sources */,
+				0FF3249CC5EEA94FDBDBBEB6 /* UploadJob.swift in Sources */,
 				A98D57FD79A0BBA29B280892 /* VideoRecorder.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
